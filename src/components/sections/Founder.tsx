@@ -1,8 +1,8 @@
 import { founder } from "@/content/founder";
-import { ParallaxImage } from "@/components/motion/ParallaxImage";
+import { FounderPortrait } from "@/components/founder/FounderPortrait";
 import { Reveal } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Brackets, GridLines } from "@/components/ui/GridLines";
+import { GridLines } from "@/components/ui/GridLines";
 import { siteConfig } from "@/lib/site";
 
 /** Fundador e Diretor-Geral da YAW. */
@@ -21,23 +21,14 @@ export function Founder() {
       <GridLines />
 
       <div className="relative container-x grid grid-cols-1 items-center gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-16">
-        {/* Retrato (preto e branco) */}
+        {/* Retrato: preto e branco → cores ao tocar */}
         <Reveal className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-          <div className="relative">
-            <Brackets className="-inset-3 text-white/25" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-raised sm:rounded-[2rem]">
-              <ParallaxImage
-                src={founder.portrait}
-                alt={`${founder.name}, ${founder.role} da ${siteConfig.name}`}
-                sizes="(min-width: 1024px) 520px, (min-width: 640px) 448px, 100vw"
-                position="50% 30%"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgb(11_11_11/0.55))]"
-              />
-            </div>
-          </div>
+          <FounderPortrait
+            src={founder.portrait}
+            alt={`${founder.name}, ${founder.role} da ${siteConfig.name}`}
+            sizes="(min-width: 1024px) 520px, (min-width: 640px) 448px, 100vw"
+            position="50% 35%"
+          />
         </Reveal>
 
         {/* Texto */}

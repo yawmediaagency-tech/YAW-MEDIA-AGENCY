@@ -20,6 +20,11 @@ import yetuPins from "@/assets/portfolio/yetu/merch/pins.jpg";
 import yetuConviteImpresso from "@/assets/portfolio/yetu/merch/convite-impresso.jpg";
 import yetuPulseiraVerde from "@/assets/portfolio/yetu/merch/pulseira-verde.jpg";
 import yetuPulseiraDourada from "@/assets/portfolio/yetu/merch/pulseira-dourada.jpg";
+// Origami Pagamentos
+import origamiDark from "@/assets/portfolio/origami/logo-dark.jpg";
+import origamiLight from "@/assets/portfolio/origami/logo-light.jpg";
+import origamiSymbolOrange from "@/assets/portfolio/origami/symbol-orange.jpg";
+import origamiSymbolDark from "@/assets/portfolio/origami/symbol-dark.jpg";
 // StreamOut
 import streamoutCover from "@/assets/portfolio/streamout/cover.jpg";
 import streamoutSlogan from "@/assets/portfolio/streamout/logo-slogan.jpg";
@@ -133,6 +138,33 @@ export const projects: Project[] = [
     links: [{ label: "Abrir o convite digital", href: "/casos/banco-yetu-11-anos/convite.html" }],
   },
   {
+    slug: "origami-pagamentos",
+    client: "Origami Pagamentos S.A.",
+    title: "Criação de marca, identidade visual e website",
+    categories: ["branding", "web"],
+    summary:
+      "Pagamentos e cartões em Angola: criámos a marca de raiz, a identidade visual e o website institucional.",
+    description: [
+      "A Origami Pagamentos S.A. atua em Angola na aceitação e conciliação de pagamentos e na emissão e gestão de cartões, para empresas, comerciantes e instituições financeiras.",
+      "A YAW acompanhou o projeto do início ao fim: criámos a marca e a identidade visual — um símbolo de traço dobrado, inspirado no origami, em laranja e preto — e desenvolvemos o website institucional, com as áreas de Pagamentos, Cartões, Sobre e Contacto, sob a assinatura “Pagamentos simples. Operação precisa.”",
+    ],
+    services: ["Criação de marca", "Logótipo", "Identidade visual", "Website"],
+    cover: {
+      src: origamiDark,
+      alt: "Logótipo Origami Pagamentos S.A. sobre fundo preto",
+      fit: "contain",
+      position: "50% 50%",
+      background: "#0a0a0b",
+    },
+    gallery: [
+      { src: origamiDark, alt: "Logótipo Origami Pagamentos S.A. — versão para fundo escuro" },
+      { src: origamiLight, alt: "Logótipo Origami Pagamentos S.A. — versão principal" },
+      { src: origamiSymbolOrange, alt: "Símbolo Origami sobre laranja" },
+      { src: origamiSymbolDark, alt: "Símbolo Origami sobre preto" },
+    ],
+    links: [{ label: "Visitar o website", href: "https://origami-pagamentos-s-a.netlify.app/" }],
+  },
+  {
     slug: "streamout",
     client: "StreamOut",
     title: "Identidade visual, website e redes sociais",
@@ -224,6 +256,7 @@ export type Client = {
 
 export const clients: Client[] = [
   { name: "Banco YETU", website: "https://www.bancoyetu.ao/" },
+  { name: "Origami Pagamentos", website: "https://origami-pagamentos-s-a.netlify.app/" },
   { name: "iTec", website: "https://itec.co.ao/", instagram: "https://www.instagram.com/itec.ao/" },
   { name: "AMAC", website: "https://amacempresa.com/", instagram: "https://www.instagram.com/amacempresa/" },
   {

@@ -209,10 +209,11 @@ const intents: Intent[] = [
       "casos",
       "exemplos",
       "ver portefolio",
+      "origami",
     ],
     reply: () => ({
       intent: "portefolio",
-      text: "Desenvolvemos marcas e websites como a StreamOut, a ChatUs e o Group WEDAT S.A., e campanhas como os 11 anos do Banco YETU — com um convite digital que registava cada confirmação de presença. Veja tudo na secção Portefólio.",
+      text: "Desenvolvemos marcas e websites como a Origami Pagamentos S.A., a StreamOut, a ChatUs e o Group WEDAT S.A., e campanhas como os 11 anos do Banco YETU — com um convite digital que registava cada confirmação de presença. Veja tudo na secção Portefólio.",
       links: [{ label: "Abrir portefólio", href: "#portefolio" }],
       quickReplies: [QR.lead, QR.services],
     }),
@@ -231,7 +232,7 @@ const intents: Intent[] = [
       const names = clients.map((c) => c.name);
       return {
         intent: "clientes",
-        text: `Trabalhamos com marcas como ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}. Também desenvolvemos as marcas e os websites da StreamOut, da ChatUs e do Group WEDAT S.A.`,
+        text: `Trabalhamos com marcas como ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}. Também criámos as marcas e os websites da Origami Pagamentos S.A., da StreamOut, da ChatUs e do Group WEDAT S.A.`,
         links: [{ label: "Ver portefólio", href: "#portefolio" }],
         quickReplies: [QR.lead, QR.services],
       };

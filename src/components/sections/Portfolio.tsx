@@ -25,6 +25,7 @@ function getSpans(n: number): number[] {
   if (n === 2) return [6, 6];
   if (n === 3) return [4, 4, 4];
   if (n === 4) return [12, 4, 4, 4];
+  if (n === 5) return [12, 6, 6, 6, 6];
   const rows = [
     [7, 5],
     [5, 7],
@@ -37,6 +38,20 @@ function getSpans(n: number): number[] {
     spans.push(...(left < row.length ? (left === 1 ? [12] : [6, 6]).slice(0, left) : row));
   }
   return spans;
+}
+
+/* Grelha de clientes: 2 → 3 → 4 → 6 colunas (base, sm, lg, xl). */
+const clientCols = { base: 2, sm: 3, lg: 4, xl: 6 } as const;
+const fillersFor = (cols: number) => (cols - (clients.length % cols)) % cols;
+const CLIENT_FILLERS = Math.max(...Object.values(clientCols).map(fillersFor));
+/** Mostra a célula de remate k só nas larguras em que é precisa (classes estáticas para o Tailwind). */
+function fillerVisibility(k: number) {
+  return cn(
+    k < fillersFor(clientCols.base) ? "block" : "hidden",
+    k < fillersFor(clientCols.sm) ? "sm:block" : "sm:hidden",
+    k < fillersFor(clientCols.lg) ? "lg:block" : "lg:hidden",
+    k < fillersFor(clientCols.xl) ? "xl:block" : "xl:hidden",
+  );
 }
 
 const spanClass: Record<number, string> = {
@@ -194,7 +209,7 @@ export function Portfolio() {
               Empresas e instituições que confiam na YAW para comunicar.
             </p>
           </Reveal>
-          <ul className="mt-10 grid grid-cols-2 border-t border-l border-white/10 lg:grid-cols-5">
+          <ul className="mt-10 grid grid-cols-2 border-t border-l border-white/10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
             {clients.map((c, i) => {
               const links = [
                 c.website && { label: "Website", href: c.website },
@@ -203,7 +218,7 @@ export function Portfolio() {
               ].filter(Boolean) as { label: string; href: string }[];
               return (
                 <li key={c.name} className="border-r border-b border-white/10">
-                  <Reveal delay={(i % 5) * 0.04} className="h-full">
+                  <Reveal delay={(i % 6) * 0.04} className="h-full">
                     <div className="group flex h-full min-h-[132px] flex-col justify-between gap-5 px-4 py-6 transition-colors duration-500 hover:bg-white/[0.03] sm:px-6 sm:py-7 lg:min-h-[168px]">
                       <div>
                         <span className="flex items-center text-[clamp(1.05rem,1.7vw,1.5rem)] leading-tight font-bold tracking-[-0.03em] text-white/60 transition-colors duration-500 group-hover:text-white">
@@ -242,6 +257,14 @@ export function Portfolio() {
                 </li>
               );
             })}
+            {/* Células de remate: completam a última linha da grelha em cada largura */}
+            {Array.from({ length: CLIENT_FILLERS }, (_, k) => (
+              <li
+                key={`filler-${k}`}
+                aria-hidden
+                className={cn("border-r border-b border-white/10 text-white/[0.05] hatch", fillerVisibility(k))}
+              />
+            ))}
           </ul>
         </div>
 
